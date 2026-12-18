@@ -21,7 +21,7 @@ public final class SlotMachineConfig {
             Codec.unboundedMap(GameType.CODEC, SequenceGenerator.CODEC.listOf()).fieldOf("sequence_generators").forGetter(c -> c.sequenceGenerators),
             WinConfigurationConfig.CODEC.fieldOf("win_configuration").forGetter(c -> c.winConfiguration)
     ).apply(instance, SlotMachineConfig::new)).validate(SlotMachineConfig::validateSymbolConsistency);
-    public static final StreamCodec<ByteBuf, SlotMachineConfig> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+    public static final StreamCodec<ByteBuf, SlotMachineConfig> STREAM_CODEC = ByteBufCodecs.fromCodecTrusted(CODEC);
 
     private final Map<String, SpinWheelEntry> entries;
     private final Map<GameType, List<SequenceGenerator>> sequenceGenerators;

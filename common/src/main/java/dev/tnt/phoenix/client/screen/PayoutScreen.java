@@ -17,7 +17,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.List;
@@ -53,7 +52,7 @@ public final class PayoutScreen extends Screen {
         int rows = (this.height - 25) / itemHeight;
         this.pageDisplayLimit = columns * rows;
         int pages = this.getPageCount();
-        this.currentPage = Mth.clamp(this.currentPage, 0, pages - 1);
+        this.currentPage = Math.clamp(this.currentPage, 0, pages - 1);
         for (int x = 0; x < columns; x++) {
             for (int y = 0; y < rows; y++) {
                 int index = (this.currentPage * this.pageDisplayLimit) + y + x * rows;
@@ -64,7 +63,7 @@ public final class PayoutScreen extends Screen {
                 int px = 5 + x * itemWidth;
                 int py = 5 + y * itemHeight;
                 int quantity = this.cart.getInt(payout);
-                this.addRenderableOnly(new ItemValueWidget(px, py, itemWidth, itemHeight, this.font, payout, quantity));
+                PhoenixClient.addRenderableForScreen(this, new ItemValueWidget(px, py, itemWidth, itemHeight, this.font, payout, quantity));
                 Button add = this.addRenderableWidget(
                         Button.builder(Component.literal("+"), _ -> this.updateQuantity(payout, 1))
                                 .bounds(px + itemWidth - 10, py + 1, 10, 10)
@@ -81,7 +80,7 @@ public final class PayoutScreen extends Screen {
         }
 
         // remaining balance
-        BalanceWidget widget = this.addRenderableOnly(new BalanceWidget(this.width - 105, this.height - 21, 100, 16, () -> this.availableBalance - this.checkoutPrice, this.font));
+        BalanceWidget widget = PhoenixClient.addRenderableForScreen(this, new BalanceWidget(this.width - 105, this.height - 21, 100, 16, () -> this.availableBalance - this.checkoutPrice, this.font));
         widget.setDigits(15);
         widget.setTextColor(0xFF00FF00);
         widget.setTextCorrectionOffset(0.5F, 0.5F);
@@ -99,13 +98,13 @@ public final class PayoutScreen extends Screen {
         );
 
         if (pages > 1) {
-            Button prevPage = this.addRenderableWidget(Button.builder(Component.translatable("gui.phoenix.previous"), btn -> this.changePage(-1))
+            Button prevPage = this.addRenderableWidget(Button.builder(Component.translatable("gui.phoenix.previous"), _ -> this.changePage(-1))
                     .bounds(5, this.height - 21, 50, 16)
                     .build()
             );
             prevPage.active = this.currentPage > 0;
 
-            Button nextPage = this.addRenderableWidget(Button.builder(Component.translatable("gui.phoenix.next"), btn -> this.changePage(1))
+            Button nextPage = this.addRenderableWidget(Button.builder(Component.translatable("gui.phoenix.next"), _ -> this.changePage(1))
                     .bounds(100, this.height - 21, 50, 16)
                     .build()
             );
@@ -114,8 +113,8 @@ public final class PayoutScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractBackground(graphics, mouseX, mouseY, a);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
         int pages = this.getPageCount();
         if (pages > 1) {
             Component label = Component.literal(this.currentPage + 1 + "/" + pages);
@@ -178,7 +177,9 @@ public final class PayoutScreen extends Screen {
         }
 
         @Override
-        protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+        protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+            int mouseX = graphics.mouseX();
+            int mouseY = graphics.mouseY();
             graphics.item(this.itemStack, this.getX() + 2, this.getY() + 4);
 
             Component quantityLabel = Component.literal(String.valueOf(this.quantity));

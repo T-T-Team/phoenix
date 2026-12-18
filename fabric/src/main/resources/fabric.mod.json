@@ -24,6 +24,7 @@
     ]
   },
   "mixins": [
+    "phoenix.mixins.json"
   ],
   "depends": {
     "fabricloader": "${fabric_loader_version_range}",

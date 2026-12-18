@@ -4,10 +4,13 @@ import dev.tnt.phoenix.Phoenix;
 import dev.tnt.phoenix.client.platform.ClientPlatform;
 import dev.tnt.phoenix.client.screen.PayoutScreen;
 import dev.tnt.phoenix.client.screen.PhoenixSlotMachineScreen;
+import dev.tnt.phoenix.mixin.client.ScreenAccessor;
 import dev.tnt.phoenix.network.S2C_OpenPayoutScreen;
 import dev.tnt.phoenix.network.S2C_OpenPhoenixMachineScreen;
 import dev.tnt.phoenix.platform.Services;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.Renderable;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FontDescription;
 import net.minecraft.network.chat.MutableComponent;
@@ -21,7 +24,6 @@ public final class PhoenixClient {
     private static final FontDescription DIGITAL_FONT = new FontDescription.Resource(Phoenix.identifier("digital"));
 
     public static void init() {
-
     }
 
     public static MutableComponent getDigitalText(int value) {
@@ -49,5 +51,11 @@ public final class PhoenixClient {
             }
             instance.gui.setScreen(new PhoenixSlotMachineScreen(request.pos()));
         });
+    }
+
+    public static <R extends Renderable> R addRenderableForScreen(Screen screen, R renderable) {
+        // helper as minecraft made renderables private and removed the addRenderableOnly for some reason
+        ((ScreenAccessor) screen).getRenderables().add(renderable);
+        return renderable;
     }
 }

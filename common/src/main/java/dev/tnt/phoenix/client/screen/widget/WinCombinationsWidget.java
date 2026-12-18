@@ -8,9 +8,9 @@ import dev.tnt.phoenix.data.SpriteType;
 import dev.tnt.phoenix.data.WinCombination;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -81,9 +81,9 @@ public class WinCombinationsWidget extends AbstractWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         graphics.enableScissor(this.getX(), this.getY(), this.getRight(), this.getBottom());
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SPRITE_PRICE_SLOT, this.getX(), this.getY(), this.getWidth(), this.getHeight());
+        graphics.blitSprite(GuiPipeline.TEXTURED, SPRITE_PRICE_SLOT, this.getX(), this.getY(), this.getWidth(), this.getHeight());
         for (int x = 0; x < this.columns; x++) {
             for (int y = 0; y < this.rows; y++) {
                 int index = x * this.rows + y;

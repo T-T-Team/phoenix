@@ -3,6 +3,9 @@
   "package": "dev.tnt.phoenix.mixin",
   "compatibilityLevel": "JAVA_21",
   "minVersion": "0.8",
+  "client": [
+    "client.ScreenAccessor"
+  ],
   "injectors": {
     "defaultRequire": 1
   }

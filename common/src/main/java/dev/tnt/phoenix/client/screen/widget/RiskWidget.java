@@ -5,9 +5,9 @@ import dev.tnt.phoenix.api.RiskBet;
 import dev.tnt.phoenix.data.SpriteType;
 import dev.tnt.phoenix.data.component.RiskGameComponent;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.resources.Identifier;
 
@@ -25,10 +25,10 @@ public final class RiskWidget extends AbstractWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         RiskBet bet = this.game.resolveWinningBet();
         // background
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SPRITE, this.getX(), this.getY(), this.getWidth(), this.getHeight());
+        graphics.blitSprite(GuiPipeline.TEXTURED, SPRITE, this.getX(), this.getY(), this.getWidth(), this.getHeight());
         // risk texture
         SpriteType clubsSpriteType = this.active && bet == RiskBet.CLUBS ? SpriteType.ENABLED : SpriteType.DEFAULT;
         graphics.blit(clubsSpriteType.getSpritePath(RISK_CLUBS), this.getX() + 2, this.getY() + 2, this.getX() + 18, this.getY() + 18, 0.0F, 1.0F, 0.0F, 1.0F);

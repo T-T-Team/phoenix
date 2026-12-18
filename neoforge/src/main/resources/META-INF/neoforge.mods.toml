@@ -14,8 +14,8 @@ description = '''
 ${mod_description}
 '''
 
-#[[mixins]]
-#config = "phoenix.mixins.json"
+[[mixins]]
+config = "phoenix.mixins.json"
 
 [[dependencies.phoenix]]
     modId = "neoforge"

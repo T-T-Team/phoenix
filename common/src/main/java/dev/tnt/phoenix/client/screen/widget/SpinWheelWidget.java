@@ -7,9 +7,9 @@ import dev.tnt.phoenix.data.component.SpinWheel;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -38,8 +38,8 @@ public final class SpinWheelWidget extends AbstractWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, this.resolveBackgroundSprite(), this.getX(), this.getY(), this.getWidth(), this.getHeight());
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+        graphics.blitSprite(GuiPipeline.TEXTURED, this.resolveBackgroundSprite(), this.getX(), this.getY(), this.getWidth(), this.getHeight());
         graphics.enableScissor(this.getX(), this.getY(), this.getRight(), this.getBottom());
         Minecraft instance = Minecraft.getInstance();
         DeltaTracker tracker = instance.getDeltaTracker();

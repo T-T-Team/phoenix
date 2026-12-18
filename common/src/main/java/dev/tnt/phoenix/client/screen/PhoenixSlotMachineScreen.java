@@ -25,7 +25,6 @@ import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import org.jspecify.annotations.Nullable;
@@ -126,7 +125,7 @@ public class PhoenixSlotMachineScreen extends Screen {
         GameWinInfo winInfo = spinGame.getWinInfo();
         boolean isLowGameAvailable = activeGameType.isLow() && (accountBalance.hasBalanceInEitherAccount(1, AccountType.INPUT, AccountType.MULTIWIN) || this.gameInstance.getLockReason().isActiveGame());
         List<WinCombination> winCombinationsDisplay = lowConfiguration.getWinCombinations(false, LOW_GAME);
-        WinCombinationsWidget lowWinsWidget = this.addRenderableOnly(new WinCombinationsWidget(this.leftPos + 10, this.topPos + CONTENT_HEIGHT - 51, CONTENT_WIDTH - 20, 30, this.font, config, winCombinationsDisplay, winInfo));
+        WinCombinationsWidget lowWinsWidget = PhoenixClient.addRenderableForScreen(this, new WinCombinationsWidget(this.leftPos + 10, this.topPos + CONTENT_HEIGHT - 51, CONTENT_WIDTH - 20, 30, this.font, config, winCombinationsDisplay, winInfo));
         lowWinsWidget.setGrid(3, 6, 3);
         lowWinsWidget.setLayout(8, 5, 1, 3);
         lowWinsWidget.setOffsets(2, 2);
@@ -138,7 +137,7 @@ public class PhoenixSlotMachineScreen extends Screen {
         // win combinations - special
         IconButtonWithHighlightWidget firstButton = this.holdButtons.getFirst();
         List<WinCombination> specialCombinationsDisplay = lowConfiguration.getWinCombinations(true, LOW_GAME_SPECIAL);
-        WinCombinationsWidget specialWinsWidget = this.addRenderableOnly(new WinCombinationsWidget(this.leftPos + 10, firstButton.getY() - 79, 41, 45, this.font, config, specialCombinationsDisplay, winInfo));
+        WinCombinationsWidget specialWinsWidget = PhoenixClient.addRenderableForScreen(this, new WinCombinationsWidget(this.leftPos + 10, firstButton.getY() - 79, 41, 45, this.font, config, specialCombinationsDisplay, winInfo));
         specialWinsWidget.setGrid(4, 1, 3);
         specialWinsWidget.setLayout(8, 5, 3, 3);
         specialWinsWidget.setTextColor(0xFFDDDD00);
@@ -147,7 +146,7 @@ public class PhoenixSlotMachineScreen extends Screen {
         specialWinsWidget.active = isLowGameAvailable;
 
         // bet multiplier
-        BalanceWidget betAmount = this.addRenderableOnly(new BalanceWidget(this.leftPos + 10, firstButton.getY() - 100, 41, 16, spinGame::getBetValue, this.font));
+        BalanceWidget betAmount = PhoenixClient.addRenderableForScreen(this, new BalanceWidget(this.leftPos + 10, firstButton.getY() - 100, 41, 16, spinGame::getBetValue, this.font));
         betAmount.setDigits(3);
         betAmount.setTextColor(0xFF00FF00);
         betAmount.setTextCorrectionOffset(0.5F, 0.5F);
@@ -155,7 +154,7 @@ public class PhoenixSlotMachineScreen extends Screen {
         // win combinations - high
         WinConfiguration highConfiguration = winConfigurationConfig.getConfigForGame(GameType.HIGH);
         List<WinCombination> highCombinationsDisplay = highConfiguration.getWinCombinations(false, HIGH_GAME);
-        WinCombinationsWidget highWinsWidget = this.addRenderableOnly(new WinCombinationsWidget(this.leftPos + CONTENT_WIDTH - 65, this.topPos + 23, 55, 120, this.font, config, highCombinationsDisplay, winInfo));
+        WinCombinationsWidget highWinsWidget = PhoenixClient.addRenderableForScreen(this, new WinCombinationsWidget(this.leftPos + CONTENT_WIDTH - 65, this.topPos + 23, 55, 120, this.font, config, highCombinationsDisplay, winInfo));
         highWinsWidget.setGrid(10, 1, 3);
         highWinsWidget.setLayout(12, 7, 1, 3);
         highWinsWidget.setTextColor(0xFFDDDD00);
@@ -164,34 +163,34 @@ public class PhoenixSlotMachineScreen extends Screen {
         highWinsWidget.active = activeGameType.isHigh();
 
         // multi win balance
-        BalanceWidget multiWinBalanceWidget = this.addRenderableOnly(new BalanceWidget(firstButton.getX() - 11, this.topPos + 115, 80, 24, () -> accountBalance.getBalance(AccountType.MULTIWIN), this.font));
+        BalanceWidget multiWinBalanceWidget = PhoenixClient.addRenderableForScreen(this, new BalanceWidget(firstButton.getX() - 11, this.topPos + 115, 80, 24, () -> accountBalance.getBalance(AccountType.MULTIWIN), this.font));
         multiWinBalanceWidget.setTextScale(2.0F);
         multiWinBalanceWidget.setTextColor(0xFFFFFF00);
         multiWinBalanceWidget.setDigits(6);
         multiWinBalanceWidget.setTextCorrectionOffset(-16.75F, 0.25F);
 
         // account balance
-        BalanceWidget accountBalanceWidget = this.addRenderableOnly(new BalanceWidget(this.leftPos + CONTENT_WIDTH - 70, this.topPos + CONTENT_HEIGHT - 69, 60, 16, () -> accountBalance.getBalance(AccountType.INPUT), this.font));
+        BalanceWidget accountBalanceWidget = PhoenixClient.addRenderableForScreen(this, new BalanceWidget(this.leftPos + CONTENT_WIDTH - 70, this.topPos + CONTENT_HEIGHT - 69, 60, 16, () -> accountBalance.getBalance(AccountType.INPUT), this.font));
         accountBalanceWidget.setDigits(9);
         accountBalanceWidget.setTextCorrectionOffset(0.5F, 0.5F);
 
         // win balance
         Supplier<Integer> provider = accountBalance::getWinBalanceForDisplay;
-        BalanceWidget winBalanceWidget = this.addRenderableOnly(new BalanceWidget(this.leftPos + CONTENT_WIDTH - 62, this.topPos + CONTENT_HEIGHT - 87, 44, 16, provider, this.font));
+        BalanceWidget winBalanceWidget = PhoenixClient.addRenderableForScreen(this, new BalanceWidget(this.leftPos + CONTENT_WIDTH - 62, this.topPos + CONTENT_HEIGHT - 87, 44, 16, provider, this.font));
         winBalanceWidget.setDigits(6);
         winBalanceWidget.setTextCorrectionOffset(0.5F, 0.5F);
 
         // risk
         RiskGameComponent riskGame = this.gameInstance.getRiskGame();
-        RiskWidget riskWidget = this.addRenderableOnly(new RiskWidget(this.leftPos + CONTENT_WIDTH - 60, this.topPos + CONTENT_HEIGHT - 109, 40, 20, riskGame));
+        RiskWidget riskWidget = PhoenixClient.addRenderableForScreen(this, new RiskWidget(this.leftPos + CONTENT_WIDTH - 60, this.topPos + CONTENT_HEIGHT - 109, 40, 20, riskGame));
         riskWidget.active = ((!this.gameInstance.isLocked() || this.gameInstance.getLockReason().is(LockReason.RISK_PENDING)) && riskGame.isActive()) || riskGame.isStopped();
 
         this.initiateLoopSounds(this.gameInstance);
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractBackground(graphics, mouseX, mouseY, a);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
         if (this.isLoading) {
             Component text = Component.literal("Loading data...");
             graphics.text(this.font, text, (this.width - this.font.width(text)) / 2, (this.height - this.font.lineHeight) / 2, 0xFFFFFFFF);
@@ -232,11 +231,11 @@ public class PhoenixSlotMachineScreen extends Screen {
             IconButtonWithHighlightWidget holdButton = this.holdButtons.get(i);
             int offset = (i - 1) * 5;
             SpinWheel lowSpinWheel = spinGame.getWheel(GameType.LOW, i);
-            SpinWheelWidget lowWidget = this.addRenderableOnly(new SpinWheelWidget(holdButton.getX() - 2 + offset, holdButton.getY() - 89, holdButton.getWidth() + 4, 55, i, config, lowSpinWheel, winInfo));
+            SpinWheelWidget lowWidget = PhoenixClient.addRenderableForScreen(this, new SpinWheelWidget(holdButton.getX() - 2 + offset, holdButton.getY() - 89, holdButton.getWidth() + 4, 55, i, config, lowSpinWheel, winInfo));
             lowWidget.active = activeGame.isLow() && (account.hasBalanceInEitherAccount(1, AccountType.INPUT, AccountType.MULTIWIN) || instance.getLockReason().is(LockReason.SPIN, LockReason.RISK));
 
             SpinWheel highSpinWheel = spinGame.getWheel(GameType.HIGH, i);
-            SpinWheelWidget highWidget = this.addRenderableOnly(new SpinWheelWidget(holdButton.getX() - 2 + offset, holdButton.getY() - 185, holdButton.getWidth() + 4, 55, i, config, highSpinWheel, winInfo));
+            SpinWheelWidget highWidget = PhoenixClient.addRenderableForScreen(this, new SpinWheelWidget(holdButton.getX() - 2 + offset, holdButton.getY() - 185, holdButton.getWidth() + 4, 55, i, config, highSpinWheel, winInfo));
             highWidget.active = activeGame.isHigh();
         }
     }
@@ -273,15 +272,15 @@ public class PhoenixSlotMachineScreen extends Screen {
         boolean riskGameAvailable = riskGame.canStart();
         IconButtonWithHighlightWidget riskClubs = this.addRenderableWidget(new IconButtonWithHighlightWidget(rowLeft + buttonWidth * 5, rowTop, 16, 16, Component.translatable("label.phoenix.ui.button_risk_clubs"), BUTTON_RISK_CLUBS, this::onRiskClubsButtonClicked));
         riskClubs.active = riskGameAvailable;
-        riskClubs.setClickSound((SoundEvent) null);
+        riskClubs.setNoClickSound();
 
         IconButtonWithHighlightWidget riskHearts = this.addRenderableWidget(new IconButtonWithHighlightWidget(rowLeft + buttonWidth * 6, rowTop, 16, 16, Component.translatable("label.phoenix.ui.button_risk_hearts"), BUTTON_RISK_HEARTS, this::onRiskHeartsButtonClicked));
         riskHearts.active = riskGameAvailable;
-        riskHearts.setClickSound((SoundEvent) null);
+        riskHearts.setNoClickSound();
 
         IconButtonWithHighlightWidget startButton = this.addRenderableWidget(new IconButtonWithHighlightWidget(rowLeft + buttonWidth * 7, rowTop, 16, 16, Component.translatable("label.phoenix.ui.button_start"), BUTTON_START, this::onStartButtonClicked));
         startButton.active = instance.getSpinGame().canSpinOrTransfer();
-        startButton.setClickSound((SoundEvent) null);
+        startButton.setNoClickSound();
     }
 
     private void onMultiWinButtonClicked() {
